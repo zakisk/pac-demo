@@ -1,0 +1,20 @@
+apiVersion: tekton.dev/v1
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: simple-pipeline
+spec:
+  params:
+    - name: revision
+      type: string
+      default: "{{ revision }}"
+  tasks:
+    - name: sleep-task
+      taskSpec:
+        steps:
+          - name: sleep
+            image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+            script: |
+              echo "$(params.revision)"
+              sleep 5
+              exit 0
