@@ -9,3 +9,14 @@ jobs:
     steps:
       - name: Print workflow source
         run: echo "I am from main (pull_request_target - workflow definition always comes from the base branch)"
+
+      - name: Emit PR data
+        run: |
+          jq -nc \
+            --arg sha "${{ github.event.pull_request.head.sha }}" \
+            --arg pr "${{ github.event.pull_request.number }}" \
+            --arg author "${{ github.event.pull_request.user.login }}" \
+            --arg base "${{ github.event.pull_request.base.ref }}" \
+            --arg head "${{ github.event.pull_request.head.ref }}" \
+            '{sha: $sha, pr: ($pr | tonumber), author: $author, base: $base, head: $head}' \
+            >> "$GITHUB_STEP_SUMMARY"
