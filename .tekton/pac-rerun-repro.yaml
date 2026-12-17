@@ -1,0 +1,10 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: pac-rerun-repro-on-push
+  annotations:
+    pipelinesascode.tekton.dev/pipeline: ".tekton/pipeline.yaml"
+    pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch == "main"
+spec:
+  pipelineRef:
+    name: simple-pipeline
